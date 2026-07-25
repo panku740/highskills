@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soft Skills with Swati</title>
+<style>
+  :root{
+    --navy:#0F2436;
+    --navy-deep:#0A1A28;
+    --gold:#C9963D;
+    --cream:#F7F4EE;
+    --ink:#1B2630;
+    --line:rgba(255,255,255,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Georgia','Times New Roman',serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  .sans{font-family:Arial,Helvetica,sans-serif;}
+
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--navy-deep);
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 6%;
+    border-bottom:1px solid var(--line);
+  }
+  nav .brand{color:var(--cream);font-size:1.15rem;letter-spacing:0.5px;}
+  nav .brand span{color:var(--gold);}
+  nav ul{list-style:none;display:flex;gap:28px;font-family:Arial,sans-serif;}
+  nav a{color:#cfd8df;text-decoration:none;font-size:0.88rem;letter-spacing:0.3px;transition:color .2s;}
+  nav a:hover, nav a:focus{color:var(--gold);}
+
+  header.hero{
+    background:linear-gradient(135deg,var(--navy-deep) 0%, var(--navy) 60%, #15324a 100%);
+    color:var(--cream);
+    padding:110px 8% 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute; right:-120px; top:-120px;
+    width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle, rgba(201,150,61,0.18), transparent 70%);
+  }
+  .eyebrow{
+    font-family:Arial,sans-serif;
+    color:var(--gold);
+    letter-spacing:3px;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  header.hero h1{
+    font-size:clamp(2.2rem,4.5vw,3.4rem);
+    font-weight:400;
+    max-width:720px;
+    margin-bottom:22px;
+  }
+  header.hero h1 em{color:var(--gold);font-style:normal;}
+  header.hero p.lead{
+    font-family:Arial,sans-serif;
+    max-width:560px;
+    font-size:1.05rem;
+    color:#d8dee3;
+    margin-bottom:34px;
+  }
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    font-family:Arial,sans-serif;
+    padding:13px 28px;
+    border-radius:2px;
+    text-decoration:none;
+    font-size:0.9rem;
+    letter-spacing:0.5px;
+    transition:transform .2s, background .2s;
+  }
+  .btn-gold{background:var(--gold);color:var(--navy-deep);font-weight:600;}
+  .btn-gold:hover{background:#dba94f;}
+  .btn-outline{border:1px solid rgba(247,244,238,0.4);color:var(--cream);}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+
+  section{padding:80px 8%;}
+  .section-head{margin-bottom:48px;max-width:640px;}
+  .section-head .eyebrow{color:var(--gold);}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:400;color:var(--navy-deep);}
+  .section-head p{font-family:Arial,sans-serif;color:#5b6770;margin-top:12px;font-size:0.98rem;}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  .about-grid p{margin-bottom:16px;font-size:1.02rem;color:#33424d;}
+  .handle-card{
+    background:var(--navy-deep);color:var(--cream);
+    padding:32px;border-left:4px solid var(--gold);
+  }
+  .handle-card .eyebrow{margin-bottom:10px;}
+  .handle-card h3{font-size:1.4rem;margin-bottom:14px;font-weight:400;}
+  .handle-card p{font-family:Arial,sans-serif;font-size:0.95rem;color:#cfd8df;margin-bottom:18px;}
+  .handle-card a{color:var(--gold);font-family:Arial,sans-serif;text-decoration:none;font-size:0.92rem;border-bottom:1px solid var(--gold);}
+
+  /* Services */
+  .services{background:var(--navy-deep);color:var(--cream);}
+  .services .section-head h2, .services .section-head p{color:var(--cream);}
+  .services .section-head p{color:#b9c2c9;}
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--navy-deep);
+    padding:36px 28px;
+    transition:background .25s;
+  }
+  .service-card:hover{background:#15324a;}
+  .service-card .num{
+    font-family:Arial,sans-serif;color:var(--gold);font-size:0.8rem;letter-spacing:2px;margin-bottom:18px;display:block;
+  }
+  .service-card h3{font-size:1.15rem;font-weight:400;margin-bottom:12px;}
+  .service-card p{font-family:Arial,sans-serif;font-size:0.88rem;color:#b9c2c9;}
+
+  /* Experience */
+  .exp-wrap{display:grid;grid-template-columns:280px 1fr;gap:60px;}
+  .exp-stat{border-top:2px solid var(--gold);padding-top:18px;}
+  .exp-stat .big{font-size:3.2rem;color:var(--navy-deep);line-height:1;}
+  .exp-stat .label{font-family:Arial,sans-serif;color:#5b6770;font-size:0.9rem;margin-top:8px;}
+  .timeline{border-left:1px solid #d9d2c3;padding-left:32px;}
+  .timeline .role{margin-bottom:36px;position:relative;}
+  .timeline .role::before{
+    content:"";position:absolute;left:-37px;top:6px;
+    width:9px;height:9px;border-radius:50%;background:var(--gold);
+  }
+  .timeline .role h4{font-size:1.15rem;font-weight:600;font-family:Arial,sans-serif;color:var(--navy-deep);}
+  .timeline .role span.tag{font-family:Arial,sans-serif;font-size:0.82rem;color:var(--gold);letter-spacing:0.5px;}
+  .timeline .role p{font-family:Arial,sans-serif;font-size:0.92rem;color:#5b6770;margin-top:6px;max-width:560px;}
+
+  /* Contact */
+  footer{
+    background:var(--navy-deep);color:var(--cream);
+    padding:70px 8% 40px;
+    text-align:center;
+  }
+  footer h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:400;margin-bottom:16px;}
+  footer p{font-family:Arial,sans-serif;color:#b9c2c9;max-width:480px;margin:0 auto 30px;}
+  .contact-row{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+  .contact-row a{
+    font-family:Arial,sans-serif;color:var(--cream);text-decoration:none;
+    border:1px solid var(--line);padding:12px 24px;font-size:0.9rem;transition:border-color .2s,color .2s;
+  }
+  .contact-row a:hover{border-color:var(--gold);color:var(--gold);}
+  footer .fine{font-family:Arial,sans-serif;font-size:0.78rem;color:#6c7884;}
+
+  @media (max-width:900px){
+    .about-grid, .exp-wrap{grid-template-columns:1fr;gap:36px;}
+    .service-grid{grid-template-columns:1fr 1fr;}
+    nav ul{display:none;}
+  }
+  @media (max-width:560px){
+    .service-grid{grid-template-columns:1fr;}
+    section{padding:60px 6%;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+
+  /* Modals */
+  .modal-overlay{
+    display:none;position:fixed;inset:0;
+    background:rgba(10,26,40,0.78);
+    z-index:200;
+    padding:40px 5%;
+    overflow-y:auto;
+  }
+  .modal-overlay.open{display:block;}
+  .modal-box{
+    background:var(--cream);
+    max-width:760px;margin:0 auto;
+    border-top:4px solid var(--gold);
+    position:relative;
+    padding:48px 6%;
+  }
+  .modal-close{
+    position:absolute;top:18px;right:22px;
+    background:none;border:none;font-size:1.6rem;
+    color:var(--navy-deep);cursor:pointer;line-height:1;
+    font-family:Arial,sans-serif;
+  }
+  .modal-close:hover{color:var(--gold);}
+  .modal-box h2{font-size:1.7rem;font-weight:400;color:var(--navy-deep);margin-bottom:8px;}
+  .modal-box .sub{font-family:Arial,sans-serif;color:#5b6770;font-size:0.95rem;margin-bottom:32px;}
+
+  /* Work with me modal */
+  .profile-row{display:flex;gap:28px;align-items:center;margin-bottom:28px;flex-wrap:wrap;}
+  .profile-row img{
+    width:130px;height:130px;border-radius:50%;
+    object-fit:cover;object-position:center 15%;
+    border:3px solid var(--gold);
+  }
+  .profile-row .role-tag{font-family:Arial,sans-serif;color:var(--gold);font-size:0.85rem;letter-spacing:1px;}
+  .profile-row h3{font-size:1.3rem;font-weight:600;color:var(--navy-deep);margin-top:4px;}
+  .modal-box p.body-text{font-family:Arial,sans-serif;font-size:0.96rem;color:#33424d;margin-bottom:16px;}
+  .cert-box{
+    background:var(--navy-deep);color:var(--cream);
+    padding:22px 26px;margin:24px 0;border-left:4px solid var(--gold);
+  }
+  .cert-box .eyebrow{color:var(--gold);font-family:Arial,sans-serif;font-size:0.75rem;letter-spacing:2px;margin-bottom:8px;}
+  .cert-box p{font-family:Arial,sans-serif;font-size:0.92rem;margin-bottom:10px;}
+  .cert-box a{color:var(--gold);font-family:Arial,sans-serif;font-size:0.88rem;text-decoration:none;border-bottom:1px solid var(--gold);}
+  .link-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px;}
+  .link-row a{
+    font-family:Arial,sans-serif;font-size:0.88rem;color:var(--navy-deep);
+    border:1px solid #d9d2c3;padding:10px 20px;text-decoration:none;transition:border-color .2s,color .2s;
+  }
+  .link-row a:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* Explore programs modal */
+  .program-list{list-style:none;margin-bottom:30px;}
+  .program-list li{
+    display:flex;align-items:baseline;gap:14px;
+    padding:14px 0;border-bottom:1px solid #e3dccb;
+    font-family:Arial,sans-serif;
+  }
+  .program-list li .pnum{color:var(--gold);font-weight:600;font-size:0.85rem;min-width:18px;}
+  .program-list li .pname{font-size:0.98rem;color:var(--navy-deep);}
+  .pricing-card{
+    background:var(--navy-deep);color:var(--cream);
+    padding:28px 30px;
+  }
+  .pricing-card .eyebrow{color:var(--gold);font-family:Arial,sans-serif;font-size:0.75rem;letter-spacing:2px;margin-bottom:10px;}
+  .pricing-card .price{font-size:2.1rem;color:var(--gold);margin-bottom:4px;}
+  .pricing-card .price span{font-family:Arial,sans-serif;font-size:0.95rem;color:#cfd8df;}
+  .pricing-card .detail{font-family:Arial,sans-serif;font-size:0.9rem;color:#b9c2c9;margin-top:10px;}
+  .pricing-card .cta-mini{
+    display:inline-block;margin-top:20px;background:var(--gold);color:var(--navy-deep);
+    font-family:Arial,sans-serif;font-size:0.88rem;font-weight:600;padding:11px 24px;text-decoration:none;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Soft Skills <span>with Swati</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">What I Teach</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow sans">HR Business Partner · Soft Skills Coach</div>
+  <h1>Helping people speak with <em>confidence</em>, present with <em>presence</em>, and walk into rooms ready.</h1>
+  <p class="lead">I'm Swati — an HR professional with 5.6 years in the corporate industry, now helping students and professionals build the communication, image, and confidence skills that the workplace doesn't teach but always expects.</p>
+  <div class="cta-row">
+    <a class="btn btn-gold" href="#" onclick="openModal('workModal');return false;">Work with me</a>
+    <a class="btn btn-outline" href="#" onclick="openModal('exploreModal');return false;">Explore the programs</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-head">
+    <div class="eyebrow sans">About</div>
+    <h2>Two sides of the same goal — getting people ready.</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>For the last 5.6 years, I've worked as an HR Business Partner inside the corporate world — sitting across the table in interviews, performance conversations, and onboarding rooms. That seat taught me one thing clearly: technical skill gets you shortlisted, but how you carry yourself gets you hired and promoted.</p>
+      <p>That experience is the foundation of everything I now teach — placement readiness for students stepping into their first job, and image, communication, and confidence building for professionals who want to show up as the most capable version of themselves.</p>
+    </div>
+    <div class="handle-card">
+      <div class="eyebrow sans">Follow the journey</div>
+      <h3>@softskillswithswati</h3>
+      <p>Real talk on interview etiquette, body language, workplace communication, and everyday confidence — shared the way I'd explain it to a colleague, not a textbook.</p>
+      <a href="https://instagram.com/softskillswithswati" target="_blank" rel="noopener">View on Instagram →</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-head">
+    <div class="eyebrow sans">What I Teach</div>
+    <h2>Four areas, one outcome — being ready.</h2>
+    <p>Each program draws directly from real HR-side experience: what gets noticed in interviews, what builds trust in a room, and what it actually takes to grow at work.</p>
+  </div>
+  <div class="service-grid">
+    <div class="service-card">
+      <span class="num sans">Placement</span>
+      <h3>Placement Readiness</h3>
+      <p>Resume clarity, interview etiquette, group discussions, and the unwritten rules of campus-to-corporate transition.</p>
+    </div>
+    <div class="service-card">
+      <span class="num sans">Image</span>
+      <h3>Image Building</h3>
+      <p>Personal presentation, professional grooming sense, and aligning how you look with how you want to be perceived.</p>
+    </div>
+    <div class="service-card">
+      <span class="num sans">Voice</span>
+      <h3>Communication Skills</h3>
+      <p>Clear, structured speaking — in interviews, meetings, and everyday conversations — without sounding rehearsed.</p>
+    </div>
+    <div class="service-card">
+      <span class="num sans">Mindset</span>
+      <h3>Confidence Building</h3>
+      <p>Working through nervousness, public speaking fear, and self-doubt with practical, repeatable exercises.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head">
+    <div class="eyebrow sans">Professional Background</div>
+    <h2>Built on real corporate HR experience.</h2>
+  </div>
+  <div class="exp-wrap">
+    <div class="exp-stat">
+      <div class="big">5.6</div>
+      <div class="label">years in corporate HR, working directly with hiring, onboarding, and people development</div>
+    </div>
+    <div class="timeline">
+      <div class="role">
+        <h4>HR Business Partner</h4>
+        <span class="tag">Corporate Industry · Current</span>
+        <p>Partnering with business teams on hiring decisions, interview panels, performance conversations, and employee development — the exact insight now shaping the coaching programs.</p>
+      </div>
+      <div class="role">
+        <h4>Placement & Readiness Coach</h4>
+        <span class="tag">Soft Skills with Swati</span>
+        <p>Working with students and early-career professionals on interview readiness, communication, and confidence ahead of campus placements and job transitions.</p>
+      </div>
+      <div class="role">
+        <h4>HR Generalist Roles</h4>
+        <span class="tag">Early Corporate Career</span>
+        <p>Grounding in recruitment, onboarding, and employee engagement that built a first-hand understanding of what makes a candidate stand out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>Let's get you ready.</h2>
+  <p>Whether it's placement prep, a confidence reset, or building a sharper professional image — reach out and let's talk about what you need.</p>
+  <div class="contact-row">
+    <a href="mailto:swatisingh6362@gmail.com">swatisingh6362@gmail.com</a>
+    <a href="https://instagram.com/softskillswithswati" target="_blank" rel="noopener">@softskillswithswati</a>
+  </div>
+  <div class="fine">© 2026 Soft Skills with Swati. All rights reserved.</div>
+</footer>
+
+<!-- Work With Me Modal -->
+<div class="modal-overlay" id="workModal" onclick="if(event.target===this) closeModal('workModal')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('workModal')" aria-label="Close">&times;</button>
+    <div class="profile-row">
+      <img src="swati-photo.jpeg" alt="Swati Singh">
+      <div>
+        <div class="role-tag">HR Business Partner · Coach</div>
+        <h3>Swati Singh</h3>
+      </div>
+    </div>
+    <h2>My Professional Journey</h2>
+    <p class="sub">From the HR seat to the coaching seat.</p>
+    <p class="body-text">I've spent 5.6 years in corporate HR as an HR Business Partner — sitting in interview panels, leading onboarding, and guiding performance conversations. That gave me a close, real view of what actually makes someone stand out: not just their resume, but how they speak, carry themselves, and handle a room.</p>
+    <p class="body-text">That experience is what shapes everything I now teach through Soft Skills with Swati — practical, no-fluff coaching on placement readiness, communication, image, and confidence, built from real corporate hiring experience rather than theory.</p>
+    <div class="cert-box">
+      <div class="eyebrow">Certification</div>
+      <p>IIT Certified in HR Mastery — IIT Delhi, Tryst 2025</p>
+      <a href="https://www.linkedin.com/posts/swati-singh-b37055170_certifiedhrprofessional-iitdelhi-tryst2025-share-7301999935028109312-JWam/" target="_blank" rel="noopener">View certification post →</a>
+    </div>
+    <div class="link-row">
+      <a href="https://www.linkedin.com/in/swati-singh-b37055170/" target="_blank" rel="noopener">LinkedIn Profile →</a>
+      <a href="mailto:swatisingh6362@gmail.com">swatisingh6362@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+<!-- Explore the Programs Modal -->
+<div class="modal-overlay" id="exploreModal" onclick="if(event.target===this) closeModal('exploreModal')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('exploreModal')" aria-label="Close">&times;</button>
+    <h2>Explore the Programs</h2>
+    <p class="sub">Pick what you need, or work through all of it — every program is built from real corporate HR experience.</p>
+    <ul class="program-list">
+      <li><span class="pnum">01</span><span class="pname">1:1 Call &amp; Package Details</span></li>
+      <li><span class="pnum">02</span><span class="pname">Clarity Call</span></li>
+      <li><span class="pnum">03</span><span class="pname">Level Up Your Communication Skills</span></li>
+      <li><span class="pnum">04</span><span class="pname">Basic Communication Skills</span></li>
+      <li><span class="pnum">05</span><span class="pname">Ace Your Interview Skills</span></li>
+      <li><span class="pnum">06</span><span class="pname">Communication Skills Course</span></li>
+      <li><span class="pnum">07</span><span class="pname">Resume Review</span></li>
+    </ul>
+    <div class="pricing-card">
+      <div class="eyebrow">Pricing</div>
+      <div class="detail">Billed monthly · 1.5 hours of coaching every day</div>
+      <a class="cta-mini" href="mailto:swatisingh6362@gmail.com?subject=Enquiry%20-%20Soft%20Skills%20with%20Swati">Enquire to enrol →</a>
+      <a class="cta-mini" style="background:transparent;color:var(--gold);border:1px solid var(--gold);margin-left:12px;" href="https://docs.google.com/forms/d/e/1FAIpQLSc56iAvFhavwNOBHWyMVG7on5qc0kojfN7Q9B5Ma4sUQeI8Uw/viewform?usp=dialog" target="_blank" rel="noopener">Fill enrollment form →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(id){
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function closeModal(id){
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow='';
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      closeModal('workModal');
+      closeModal('exploreModal');
+    }
+  });
+</script>
+
+</body>
+</html>
