@@ -5,3 +5,6 @@ body,.hero,.outcomes{background:#fffdfb}
 .hero-detail{font-size:.96rem}
 .section-heading h2,.trainer-intro h2,.method-grid h2,.contact h2{font-size:clamp(2.1rem,3.8vw,3.2rem);letter-spacing:-.5px}
 @media(max-width:620px){.hero{padding-top:58px;padding-bottom:70px;min-height:0}.hero h1{font-size:clamp(3rem,14vw,4.5rem)}}
+.hero-art{max-width:510px}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:42px}.hero-copy{width:100%;padding-left:0}.hero-art{justify-self:center}}
+@media(max-width:620px){.hero-grid{gap:30px}.hero-art{width:min(78vw,285px);margin:0 auto;border-radius:22px 22px 22px 72px;box-shadow:10px 10px 0 #e8d9ef}.hero-art figcaption{font-size:.75rem;padding-bottom:12px}.hero-art img{aspect-ratio:1/1}}
